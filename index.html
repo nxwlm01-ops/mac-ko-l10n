@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="macOS 앱 3종(NetFluss, SwiftBar, PureMac)의 한국어 언어 파일(ko.lproj) 모음과 적용 방법">
+<title>맥 앱 한글화 — macOS 앱 한국어 언어 파일</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F2F3F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --green: #18804A;
+    --green-bg: #E7F5EE;
+    --blue: #1D5BD6;
+    --blue-bg: #EAF1FE;
+    --amber: #A16207;
+    --amber-bg: #FEF5E7;
+    --radius-card: 20px;
+    --radius-inner: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B0B5BF;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --green: #58D68D;
+      --green-bg: rgb(88 214 141 / .14);
+      --blue: #7AA7FF;
+      --blue-bg: rgb(122 167 255 / .14);
+      --amber: #F5C451;
+      --amber-bg: rgb(245 196 81 / .14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  main {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 4px 2px;
+  }
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .title-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--key);
+    color: var(--on-key);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .title-icon svg { width: 20px; height: 20px; }
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--quiet);
+  }
+  .hero {
+    background: radial-gradient(120% 140% at 100% 0%, #2A3B55 0%, #171D28 45%, #10141B 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius-card);
+    padding: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hero-label {
+    font-size: 13px;
+    color: rgb(255 255 255 / .72);
+    margin: 0 0 4px;
+  }
+  .hero-fig {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+  .hero-fig span {
+    font-size: 19px;
+    font-weight: 500;
+    color: rgb(255 255 255 / .72);
+    margin-left: 4px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .hero-stat {
+    background: rgb(255 255 255 / .11);
+    border-radius: var(--radius-inner);
+    padding: 12px 14px;
+  }
+  .hero-stat .k {
+    font-size: 12px;
+    color: rgb(255 255 255 / .72);
+  }
+  .hero-stat .v {
+    margin-top: 4px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-white {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #111214;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .btn-white:active, .chip:active, .proj-row:active, .pill-btn:active {
+    transform: scale(.97);
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 2px 2px 0;
+  }
+  .chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    min-height: 40px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--card);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
+  }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .updated {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .grid .proj-card.wide-span {
+      grid-column: span 2;
+    }
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 18px;
+  }
+  .proj-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .proj-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+    width: 100%;
+    text-align: left;
+    color: inherit;
+    font-family: inherit;
+    transition: transform 120ms ease-out;
+  }
+  .proj-name {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .proj-date {
+    font-size: 13px;
+    color: var(--quiet);
+    margin: 3px 0 0;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .badge.green { background: var(--green-bg); color: var(--green); }
+  .badge.blue { background: var(--blue-bg); color: var(--blue); }
+  .badge.amber { background: var(--amber-bg); color: var(--amber); }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .metric {
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    padding: 10px 12px;
+  }
+  .metric .k {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .metric .v {
+    margin-top: 2px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .summary {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .details {
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .details[hidden] { display: none; }
+  .details-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .details-row .label {
+    color: var(--quiet);
+    flex-shrink: 0;
+  }
+  .details-row .val {
+    text-align: right;
+    word-break: break-word;
+  }
+  .proj-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    border: 0;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 120ms ease-out;
+  }
+  .pill-btn.primary {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .pill-btn .glyph { width: 16px; height: 16px; flex-shrink: 0; }
+  .guide-card h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .steps {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .steps code, .note code {
+    background: var(--fill);
+    border-radius: 6px;
+    padding: 1px 5px;
+    font-size: 13px;
+  }
+  .note {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.5;
+  }
+  footer {
+    padding: 6px 4px 0;
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  footer a {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--faint);
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="title-wrap">
+      <span class="title-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      </span>
+      <div>
+        <h1>맥 앱 한글화</h1>
+        <p class="sub">macOS 앱 한국어 언어 파일(ko.lproj) 모음</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <p class="hero-label">전체 한글화 완료 문자열</p>
+        <p class="hero-fig">2,056<span>개</span></p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-white" href="#guide">적용 방법 보기</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="k">완료 앱</div>
+        <div class="v">3개</div>
+      </div>
+      <div class="hero-stat">
+        <div class="k">검증 오류</div>
+        <div class="v">0건</div>
+      </div>
+      <div class="hero-stat">
+        <div class="k">최근 업데이트</div>
+        <div class="v">12/31</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="chips" role="tablist" aria-label="상태 필터">
+      <button class="chip active" data-filter="all" type="button">전체 (3)</button>
+      <button class="chip" data-filter="translated" type="button">직접 번역 (2)</button>
+      <button class="chip" data-filter="reviewed" type="button">검수 통과 (1)</button>
+    </div>
+    <span class="updated">기준: 2026-12-31</span>
+  </div>
+
+  <section class="grid" id="list">
+    <article class="card proj-card" data-kind="translated" data-id="netfluss">
+      <button class="proj-row" type="button" aria-expanded="false">
+        <div>
+          <h2 class="proj-name">NetFluss</h2>
+          <p class="proj-date">2026-12-31 · 번역 및 검증 완료</p>
+        </div>
+        <span class="badge green">완료</span>
+      </button>
+      <div class="metrics">
+        <div class="metric"><div class="k">항목 수</div><div class="v">742개</div></div>
+        <div class="metric"><div class="k">인코딩</div><div class="v">UTF-8</div></div>
+        <div class="metric"><div class="k">용량</div><div class="v">21.5 KB</div></div>
+      </div>
+      <p class="summary">네트워크 모니터 앱. 변수(%@, %ld, %d, %.0f, %1$@)와 따옴표 이스케이프 100% 일치, 브랜드·약어 21개 원문 유지.</p>
+      <div class="details" hidden>
+        <div class="details-row"><span class="label">원본 파일</span><span class="val">en.lproj/Localizable.strings</span></div>
+        <div class="details-row"><span class="label">결과 ZIP</span><span class="val">files/netfluss-ko.lproj.zip</span></div>
+        <div class="details-row"><span class="label">검증 결과</span><span class="val">오류 0 · 경고 0 · 문법 정상</span></div>
+        <div class="details-row"><span class="label">원문 유지</span><span class="val">NetFluss, VPN, IPv4/6, Wi-Fi, Fritz!Box, UniFi, OpenWRT, OPNsense 등</span></div>
+      </div>
+      <div class="proj-foot">
+        <a class="pill-btn primary" href="files/netfluss-ko.lproj.zip" download="netfluss-ko.lproj.zip">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          ko.lproj.zip 내려받기
+        </a>
+      </div>
+    </article>
+
+    <article class="card proj-card" data-kind="translated" data-id="swiftbar">
+      <button class="proj-row" type="button" aria-expanded="false">
+        <div>
+          <h2 class="proj-name">SwiftBar</h2>
+          <p class="proj-date">2026-12-31 · 번역 및 검증 완료</p>
+        </div>
+        <span class="badge green">완료</span>
+      </button>
+      <div class="metrics">
+        <div class="metric"><div class="k">항목 수</div><div class="v">157개</div></div>
+        <div class="metric"><div class="k">인코딩</div><div class="v">UTF-16 LE</div></div>
+        <div class="metric"><div class="k">용량</div><div class="v">12.1 KB</div></div>
+      </div>
+      <p class="summary">메뉴바 플러그인 앱. 원본 UTF-16 LE BOM 인코딩과 모든 플레이스홀더를 유지해 맥 기본 한국어로 번역 완료.</p>
+      <div class="details" hidden>
+        <div class="details-row"><span class="label">원본 파일</span><span class="val">en.lproj/Localizable.strings</span></div>
+        <div class="details-row"><span class="label">결과 ZIP</span><span class="val">files/swiftbar-ko.lproj.zip</span></div>
+        <div class="details-row"><span class="label">검증 결과</span><span class="val">157/157 키 순서 완전 일치</span></div>
+      </div>
+      <div class="proj-foot">
+        <a class="pill-btn primary" href="files/swiftbar-ko.lproj.zip" download="swiftbar-ko.lproj.zip">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          ko.lproj.zip 내려받기
+        </a>
+      </div>
+    </article>
+
+    <article class="card proj-card wide-span" data-kind="reviewed" data-id="puremac">
+      <button class="proj-row" type="button" aria-expanded="false">
+        <div>
+          <h2 class="proj-name">PureMac</h2>
+          <p class="proj-date">2026-12-28 · 제작 및 검수 완료</p>
+        </div>
+        <span class="badge blue">검수 통과 (v2)</span>
+      </button>
+      <div class="metrics">
+        <div class="metric"><div class="k">항목 수</div><div class="v">1,157개</div></div>
+        <div class="metric"><div class="k">인코딩</div><div class="v">UTF-16 LE</div></div>
+        <div class="metric"><div class="k">용량</div><div class="v">31.3 KB</div></div>
+      </div>
+      <p class="summary">Localizable(1,149) · InfoPlist(7) · ServicesMenu(1) 3종. 필수 4건·권장 13건·선택 28건 검수 후 수정한 v2 최종 통과.</p>
+      <div class="details" hidden>
+        <div class="details-row"><span class="label">결과 ZIP</span><span class="val">files/puremac-ko.lproj.zip (v2)</span></div>
+        <div class="details-row"><span class="label">필수 수정</span><span class="val">자리표시자 어순 2건 · 조사 누락 1건 · 문장 결합 1건</span></div>
+        <div class="details-row"><span class="label">어투 통일</span><span class="val">해요체/합니다체 통일 · macOS 공식 용어 적용</span></div>
+      </div>
+      <div class="proj-foot">
+        <a class="pill-btn primary" href="files/puremac-ko.lproj.zip" download="puremac-ko.lproj.zip">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          ko.lproj.zip 내려받기
+        </a>
+      </div>
+    </article>
+  </section>
+
+  <section class="card guide-card" id="guide">
+    <h2>적용 방법 (세 앱 공통)</h2>
+    <ol class="steps">
+      <li>위 카드에서 해당 <strong>ko.lproj.zip</strong>을 내려받아 압축을 풉니다.</li>
+      <li><code>응용 프로그램</code> → 앱 우클릭 → <strong>패키지 내용 보기</strong> → <code>Contents/Resources/</code> 안에 <strong>ko.lproj</strong> 폴더를 넣습니다.</li>
+      <li>앱을 완전히 종료(<code>Cmd + Q</code>)했다가 다시 실행하면 한글로 표시됩니다.</li>
+    </ol>
+    <p class="note">앱을 업데이트하면 <code>ko.lproj</code> 폴더가 초기화될 수 있습니다. 그때는 이 페이지에서 다시 내려받아 넣으면 됩니다.</p>
+  </section>
+
+  <footer>
+    <span>macOS 앱 한글 언어 파일 모음</span>
+    <a href="https://github.com/nxwlm01-ops/mac-ko-l10n">GitHub 저장소에서 보기</a>
+  </footer>
+</main>
+
+<script>
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('.proj-card');
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      const filter = chip.dataset.filter;
+      cards.forEach((card) => {
+        card.style.display = (filter === 'all' || card.dataset.kind === filter) ? '' : 'none';
+      });
+    });
+  });
+
+  document.querySelectorAll('.proj-row').forEach((row) => {
+    row.addEventListener('click', () => {
+      const card = row.closest('.proj-card');
+      const details = card.querySelector('.details');
+      const open = !details.hasAttribute('hidden');
+      if (open) {
+        details.setAttribute('hidden', '');
+        row.setAttribute('aria-expanded', 'false');
+      } else {
+        details.removeAttribute('hidden');
+        row.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
+</body>
+</html>
