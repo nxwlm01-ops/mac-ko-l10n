@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="macOS 앱 3종(NetFluss, SwiftBar, PureMac)의 한국어 언어 파일(ko.lproj) 모음과 적용 방법">
+<meta name="description" content="macOS 앱 4종(NetFluss, SwiftBar, PureMac, RGMP)의 한국어 언어 파일(ko.lproj) 모음과 적용 방법">
 <title>맥 앱 한글화 — macOS 앱 한국어 언어 파일</title>
 <style>
   :root {
@@ -422,7 +422,7 @@
     <div class="hero-top">
       <div>
         <p class="hero-label">전체 한글화 완료 문자열</p>
-        <p class="hero-fig">2,056<span>개</span></p>
+        <p class="hero-fig">3,086<span>개</span></p>
       </div>
       <div class="hero-actions">
         <a class="btn-white" href="#guide">적용 방법 보기</a>
@@ -431,7 +431,7 @@
     <div class="hero-stats">
       <div class="hero-stat">
         <div class="k">완료 앱</div>
-        <div class="v">3개</div>
+        <div class="v">4개</div>
       </div>
       <div class="hero-stat">
         <div class="k">검증 오류</div>
@@ -439,21 +439,51 @@
       </div>
       <div class="hero-stat">
         <div class="k">최근 업데이트</div>
-        <div class="v">12/31</div>
+        <div class="v">01/01</div>
       </div>
     </div>
   </section>
 
   <div class="toolbar">
     <div class="chips" role="tablist" aria-label="상태 필터">
-      <button class="chip active" data-filter="all" type="button">전체 (3)</button>
-      <button class="chip" data-filter="translated" type="button">직접 번역 (2)</button>
+      <button class="chip active" data-filter="all" type="button">전체 (4)</button>
+      <button class="chip" data-filter="translated" type="button">직접 번역 (3)</button>
       <button class="chip" data-filter="reviewed" type="button">검수 통과 (1)</button>
     </div>
-    <span class="updated">기준: 2026-12-31</span>
+    <span class="updated">기준: 2027-01-01</span>
   </div>
 
   <section class="grid" id="list">
+    <article class="card proj-card" data-kind="translated" data-id="rgmp">
+      <button class="proj-row" type="button" aria-expanded="false">
+        <div>
+          <h2 class="proj-name">RGMP</h2>
+          <p class="proj-date">2027-01-01 · 번역 및 검증 완료</p>
+        </div>
+        <span class="badge green">완료</span>
+      </button>
+      <div class="metrics">
+        <div class="metric"><div class="k">항목 수</div><div class="v">1,030개</div></div>
+        <div class="metric"><div class="k">인코딩</div><div class="v">UTF-16 LE</div></div>
+        <div class="metric"><div class="k">용량</div><div class="v">25.5 KB</div></div>
+      </div>
+      <p class="summary">음악 플레이어 앱. Localizable(1,024) · InfoPlist(1) · stringsdict(5) · License.txt(64줄). 키 순서와 형식 지정자(%@, %lld, %1$@ 등) 100% 일치, 검증 오류 0·경고 0.</p>
+      <div class="details" hidden>
+        <div class="details-row"><span class="label">원본 파일</span><span class="val">en.lproj 4개 (InfoPlist.strings, Localizable.strings, Localizable.stringsdict, License.txt)</span></div>
+        <div class="details-row"><span class="label">결과 ZIP</span><span class="val">files/rgmp-ko.lproj.zip</span></div>
+        <div class="details-row"><span class="label">검증 결과</span><span class="val">Localizable·InfoPlist 키 1,025개 순서 일치 · 형식 지정자 100% 일치 · 미번역 0건</span></div>
+        <div class="details-row"><span class="label">인코딩</span><span class="val">plist 3종 UTF-16 LE (BOM 포함) · License.txt UTF-8</span></div>
+        <div class="details-row"><span class="label">원문 유지</span><span class="val">RGMP, Navidrome, Yandex Music, AirPlay, BASS, AudioUnit, VST3, ReplayGain, macOS 등</span></div>
+        <div class="details-row"><span class="label">적용 경로</span><span class="val">/Applications/RGMP.app/Contents/Resources/ko.lproj</span></div>
+      </div>
+      <div class="proj-foot">
+        <a class="pill-btn primary" href="files/rgmp-ko.lproj.zip" download="rgmp-ko.lproj.zip">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+          ko.lproj.zip 내려받기
+        </a>
+      </div>
+    </article>
+
     <article class="card proj-card" data-kind="translated" data-id="netfluss">
       <button class="proj-row" type="button" aria-expanded="false">
         <div>
@@ -509,7 +539,7 @@
       </div>
     </article>
 
-    <article class="card proj-card wide-span" data-kind="reviewed" data-id="puremac">
+    <article class="card proj-card" data-kind="reviewed" data-id="puremac">
       <button class="proj-row" type="button" aria-expanded="false">
         <div>
           <h2 class="proj-name">PureMac</h2>
@@ -538,7 +568,7 @@
   </section>
 
   <section class="card guide-card" id="guide">
-    <h2>적용 방법 (세 앱 공통)</h2>
+    <h2>적용 방법 (네 앱 공통)</h2>
     <ol class="steps">
       <li>위 카드에서 해당 <strong>ko.lproj.zip</strong>을 내려받아 압축을 풉니다.</li>
       <li><code>응용 프로그램</code> → 앱 우클릭 → <strong>패키지 내용 보기</strong> → <code>Contents/Resources/</code> 안에 <strong>ko.lproj</strong> 폴더를 넣습니다.</li>
